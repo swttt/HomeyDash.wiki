@@ -31,11 +31,11 @@ This shouldn't be changed normally, this view is the main overview of your plugi
 This is optional! If your plugin doesn't need settings, you can remove this line and the `Settings.vue` component.
 
 #### Variables
-This part can be customized, so you can chose an icon, change the route(this is called `path` within vue-router) or make the plugin hidden by default.
+This part can be customized, so you can chose an icon, change the route(this is called `path` within vue-router) or make the plugin enabled by default.
 Here are some docs for the options:
 - Icon: http://quasar-framework.org/components/icons.html
 - Route: https://router.vuejs.org/en/essentials/getting-started.html
-- Hidden: True or false for the initial plugin state
+- Enabled: True or false for the initial plugin state
 
 ### Main.vue
 This is your main plugin view, everything you do here will show on the page.
