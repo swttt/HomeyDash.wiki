@@ -7,35 +7,31 @@ Now let's look at the plugin you created.
 The scaffolding tool creates a directory with your plugin ID. 
 
 Within that directory are a few files:
-- index.js - This is where most of the basic info is stored
+- plugin.json - This is where all the info is stored
 - Main.vue - This is your main plugin view
-- Settings.vue - This is the settings view that gets added to the settings modal
+- Settings.vue - This is the settings view that gets added to the settings modal (this is optional)
 
-### Adding the plugin to HomeyDash
-The plugin won't be imported directly into HomeyDash, you need to add it yourself to **`src/components/plugins/index.js`**.
-Make sure you use the **`plugin ID`** for the variable!
 
-Now HomeyDash should refresh (**Note: Still not sure why, but the hot-reloading fails when editing anything else then .Vue files! If thats the case, closing the the window/tab and opening a new one fixes this!**)
-
-### index.js
+### plugin.json
 This is where most of the config data is stored.
 Lets discus some of the options:
 
 #### Adding a sidebar
-You can include a custom sidebar by adding **`import sidebar from './CustomSidebar.vue'`**.
+You can include a custom sidebar by adding **`"sidebar": "Sidebar"`** to the components object. This looks in your plugin folder to include `Sidebar.vue`
 #### Changing the toolbar
-You can override the toolbar with a custom one **`import toolbar from './CustomToolbar.vue'`**
+You can include a custom sidebar by adding **`"toolbar": "Toolbar"`** to the components object. This looks in your plugin folder to include `Toolbar.vue`, when none is supplied it will fallback to the basicToolbar.
 #### Main content
-This shouldn't be changed normally, this view is the main overview of your plugin.
+This shouldn't be changed normally, this view is the main overview of your plugin. You can change the value to match another component. Default should be `Main.vue`.
 #### Settings
-This is optional! If your plugin doesn't need settings, you can remove this line and the `Settings.vue` component.
+This is optional! If your plugin doesn't need settings, you can remove settings from your components object.
 
 #### Variables
-This part can be customized, so you can chose an icon, change the route(this is called `path` within vue-router) or make the plugin enabled by default.
+This part can be customized, so you can chose an icon, change the link or make the plugin enabled by default.
 Here are some docs for the options:
 - Icon: http://quasar-framework.org/components/icons.html
-- Route: https://router.vuejs.org/en/essentials/getting-started.html
 - Enabled: True or false for the initial plugin state
+
+One important option for more complex plugins is `path`, you can read more about it here: https://router.vuejs.org/en/essentials/getting-started.html or check out the `devices` plugin.
 
 ### Main.vue
 This is your main plugin view, everything you do here will show on the page.
@@ -45,9 +41,6 @@ A few notes:
 - You have access to the `this.settings` object, thats in the computed part already
 - The styling is done by default in stylus, you can change this to your own preferences
 
-### Settings.vue
-When settings are defined in your `index.js`, this view will automagically pop up in the settings modal.
-
 A few notes here as well:
-- You have access to the `settings objec`t and `plugin vars` by default (these are the props imported)
-- To get to the plugin settings you need something like `settings.plugins[plugin.id]`
+- You have access to the `settings object` and `plugin info` by default (these are the props imported)
+- To get to the plugin settings you need something like `settings.SETTINGS_ID_HERE`
