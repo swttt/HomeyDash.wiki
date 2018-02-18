@@ -44,3 +44,4 @@ A few notes:
 A few notes here as well:
 - You have access to the `settings object` and `plugin info` by default (these are the props imported)
 - To get to the plugin settings you need something like `settings.SETTINGS_ID_HERE`
+- Plugins are disabled by default! To enable it go to your settings. If you want to enable it by default by default add `"enabled": true` to your plugin.json.
