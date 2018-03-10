@@ -1,3 +1,6 @@
+# THESE DOCS ARE OUTDATED FOR NOW!
+## Please check again later..
+
 The current version of HomeyDash is made as modulair as i could make it.
 This means everyone with a little but of Javascript, HTML and CSS knowledge can make their own plugins and widgets.
 
